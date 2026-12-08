@@ -66,7 +66,7 @@ public class BlockAdvancedApothecary extends BlockModContainer<TileAdvancedApoth
 
     @Override
     public LexiconEntry getEntry(World world, int x, int y, int z, EntityPlayer player, ItemStack lexicon) {
-        return BHLexicon.automatedManaPool;
+        return BHLexicon.automatedApothecary;
     }
 
     @Override
