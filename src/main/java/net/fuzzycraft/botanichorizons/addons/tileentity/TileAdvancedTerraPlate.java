@@ -101,7 +101,6 @@ public class TileAdvancedTerraPlate extends AutomationTileEntity implements IInv
         currentManaThreshold = runningCrafts * CRAFT_MANA;
 
         // Check if we can complete a craft
-        System.out.println(String.format("Plate status: %d/%d/%d/%d %d->%d/%d", ingredient1size, ingredient2size, ingredient3size, drainSize, runningCrafts, craftingMana, currentManaThreshold));
         if (runningCrafts > 0 && craftingMana >= currentManaThreshold && drainSize == 0) {
 
             // Consume inputs
@@ -214,7 +213,6 @@ public class TileAdvancedTerraPlate extends AutomationTileEntity implements IInv
 
     @SideOnly(Side.CLIENT)
     public void renderHUD(Minecraft mc, ScaledResolution res) {
-        System.out.println(String.format("Plate HUD: %d/%d/%d/%d %b->%d/%d", safeSizeInSlot(0), safeSizeInSlot(1), safeSizeInSlot(2), safeSizeInSlot(3), isPumping, craftingMana, currentManaThreshold));
         if (!isPumping) {
             ChargeState state = ChargeState.genState(isOnline, storedMana, ACTIVATE_MANA);
             String tooltip = state.getLocalisedHudString(BHBlocks.autoPlate);
@@ -243,7 +241,6 @@ public class TileAdvancedTerraPlate extends AutomationTileEntity implements IInv
         compound.setLong(KEY_CRAFT_MANA, craftingMana);
         compound.setLong(KEY_THRESHOLD, currentManaThreshold);
         compound.setBoolean(KEY_PUMPING, isPumping);
-        System.out.println("Encode NBT - client=" + worldObj.isRemote);
     }
 
     public void readCustomNBT(NBTTagCompound compound) {
@@ -252,7 +249,6 @@ public class TileAdvancedTerraPlate extends AutomationTileEntity implements IInv
         craftingMana = compound.getLong(KEY_CRAFT_MANA);
         currentManaThreshold = compound.getLong(KEY_THRESHOLD);
         isPumping = compound.getBoolean(KEY_PUMPING);
-        System.out.println("Decode NBT - client=" + worldObj.isRemote);
     }
 
 
