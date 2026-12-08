@@ -51,6 +51,7 @@ public class TileAdvancedTerraPlate extends AutomationTileEntity implements IInv
     public TileAdvancedTerraPlate() {
         super(Multiblocks.terraPlate);
         inventoryHandler = new InventoryBasic("name", false, VIRTUAL_SLOTS);
+        inventoryHandler.func_110134_a(this);
     }
 
     @Override

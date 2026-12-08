@@ -42,14 +42,16 @@ public abstract class RecipeAutomationTileEntity<T> extends AutomationTileEntity
         super(structure);
         inputSize = maxRecipeWidth();
         this.outputSize = outputSize; // increase later to handle rune returns
+
         inventoryHandler = new InventoryBasic("name", false, inputSize + outputSize);
+        inventoryHandler.func_110134_a(this);
 
         possibleRecipes.addAll(getAllRecipes());
     }
 
     @Override
     protected void updateEntityCrafting() {
-        if (setRecipe == null) {
+        if (setRecipe == null || !isOnline) {
             checkTicks = 0;
             lastCheckedMana = 0;
         } else if (checkTicks > 0) {
