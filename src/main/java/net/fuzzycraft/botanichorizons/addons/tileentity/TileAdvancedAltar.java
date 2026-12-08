@@ -56,7 +56,7 @@ public class TileAdvancedAltar extends RecipeAutomationTileEntity<RecipeRuneAlta
             return max;
         } else {
             for (RecipeRuneAltar recipe: getAllRecipes()) {
-                int recipeMax = recipe.getInputs().size();
+                int recipeMax = getInputs(recipe).size();
                 if (recipeMax > max) {
                     max = recipeMax;
                 }
