@@ -1,6 +1,5 @@
 package net.fuzzycraft.botanichorizons.util;
 
-import cofh.api.inventory.IInventoryHandler;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
@@ -94,29 +93,29 @@ public class InventoryHelper {
     public static void defragInventory(IInventory inventoryHandler, int startSlot, int endSlot) {
         for (int checkSlot = startSlot + 1; checkSlot < endSlot; checkSlot++) {
             ItemStack sourceStack = inventoryHandler.getStackInSlot(checkSlot);
-            if (sourceStack != null) {
-                boolean done = false;
-                for (int refSlot = startSlot; refSlot < checkSlot && !done; refSlot++) {
-                    ItemStack destinationStack = inventoryHandler.getStackInSlot(refSlot);
-                    if (destinationStack == null) {
-                        inventoryHandler.setInventorySlotContents(refSlot, sourceStack);
-                        inventoryHandler.setInventorySlotContents(checkSlot, null);
-                        done = true;
-                    } else {
-                        final int itemsToMove = InventoryHelper.itemsToMove(destinationStack, sourceStack);
-                        if (itemsToMove > 0) {
-                            final ItemStack newDestinationStack = destinationStack.copy();
-                            final ItemStack newSourceStack = sourceStack.copy();
-                            newDestinationStack.stackSize += itemsToMove;
-                            newSourceStack.stackSize -= itemsToMove;
-                            inventoryHandler.setInventorySlotContents(refSlot, newDestinationStack);
-                            if (newSourceStack.stackSize == 0) {
-                                inventoryHandler.setInventorySlotContents(checkSlot, null);
-                                done = true;
-                            } else {
-                                inventoryHandler.setInventorySlotContents(checkSlot, newSourceStack);
-                                sourceStack = newSourceStack;
-                            }
+            if (sourceStack == null) continue;
+
+            boolean done = false;
+            for (int refSlot = startSlot; refSlot < checkSlot && !done; refSlot++) {
+                ItemStack destinationStack = inventoryHandler.getStackInSlot(refSlot);
+                if (destinationStack == null) {
+                    inventoryHandler.setInventorySlotContents(refSlot, sourceStack);
+                    inventoryHandler.setInventorySlotContents(checkSlot, null);
+                    done = true;
+                } else {
+                    final int itemsToMove = InventoryHelper.itemsToMove(destinationStack, sourceStack);
+                    if (itemsToMove > 0) {
+                        final ItemStack newDestinationStack = destinationStack.copy();
+                        final ItemStack newSourceStack = sourceStack.copy();
+                        newDestinationStack.stackSize += itemsToMove;
+                        newSourceStack.stackSize -= itemsToMove;
+                        inventoryHandler.setInventorySlotContents(refSlot, newDestinationStack);
+                        if (newSourceStack.stackSize == 0) {
+                            inventoryHandler.setInventorySlotContents(checkSlot, null);
+                            done = true;
+                        } else {
+                            inventoryHandler.setInventorySlotContents(checkSlot, newSourceStack);
+                            sourceStack = newSourceStack;
                         }
                     }
                 }
